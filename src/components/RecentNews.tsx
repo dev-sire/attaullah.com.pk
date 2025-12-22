@@ -87,7 +87,7 @@ const RecentNews = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-primary text-sm mt-2 hover:underline"
                     >
-                      Learn more <ExternalLink className="w-3 h-3" />
+                      Learn more <ExternalLink className="w-3 h-3 shrink-0" />
                     </a>
                   )}
                 </div>

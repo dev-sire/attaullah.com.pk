@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Linkedin, Facebook, Instagram, Github, Twitter, Youtube, ExternalLink, Mail, Phone, MapPin, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -20,8 +21,37 @@ const roles = [
 ];
 
 const HeroSection = () => {
+  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+  const [displayText, setDisplayText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentRole = roles[currentRoleIndex];
+    const typingSpeed = isDeleting ? 50 : 100;
+    const pauseTime = 2000;
+
+    const timeout = setTimeout(() => {
+      if (!isDeleting) {
+        if (displayText.length < currentRole.length) {
+          setDisplayText(currentRole.slice(0, displayText.length + 1));
+        } else {
+          setTimeout(() => setIsDeleting(true), pauseTime);
+        }
+      } else {
+        if (displayText.length > 0) {
+          setDisplayText(displayText.slice(0, -1));
+        } else {
+          setIsDeleting(false);
+          setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
+        }
+      }
+    }, typingSpeed);
+
+    return () => clearTimeout(timeout);
+  }, [displayText, isDeleting, currentRoleIndex]);
+
   return (
-<section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background effects */}
       <div className="absolute inset-0 bg-grid opacity-30" />
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-drift animate-breathe" />
@@ -39,7 +69,7 @@ const HeroSection = () => {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-2 -right-2 w-20 h-20 gradient-primary rounded-full flex items-center justify-center animate-float">
+            <div className="absolute -bottom-2 -right-2 w-20 h-20 gradient-primary rounded-full flex items-center justify-center shrink-0 animate-float">
               <span className="text-2xl">🛡️</span>
             </div>
           </div>
@@ -48,23 +78,19 @@ const HeroSection = () => {
           <div className="text-center lg:text-left flex-1">
             <div className="animate-fade-in animation-delay-100">
               <span className="text-primary font-display text-sm tracking-wider">@HMAttaullah</span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mt-2 mb-4">
-                <span className="text-foreground">HM </span>
+              <h1 className="text-4xl lg:text-5xl font-bold mt-2 mb-4">
+                <span className="text-foreground">Hafiz Muhammad </span>
                 <span className="gradient-text">Attaullah</span>
               </h1>
             </div>
 
-            {/* Animated roles */}
-            <div className="animate-fade-in animation-delay-200 mb-6">
+            {/* Animated typing roles */}
+            <div className="animate-fade-in animation-delay-200 mb-6 h-8 md:h-10">
               <p className="text-lg md:text-xl text-muted-foreground font-display">
                 I'm{" "}
                 <span className="text-primary font-semibold">
-                  {roles.map((role, index) => (
-                    <span key={role}>
-                      {role}
-                      {index < roles.length - 1 && <span className="text-muted-foreground"> • </span>}
-                    </span>
-                  ))}
+                  {displayText}
+                  <span className="animate-pulse ml-0.5">|</span>
                 </span>
               </p>
             </div>
@@ -72,11 +98,11 @@ const HeroSection = () => {
             {/* Credentials */}
             <div className="animate-fade-in animation-delay-300 space-y-3 mb-8">
               <h2 className="text-xl md:text-2xl font-bold text-foreground">
-                Hafiz Muhammad Attaullah <span className="text-primary">(OSCP, SMIEEE, CISM)</span>
+                <span className="text-primary">OSCP, SMIEEE, CISM</span>
               </h2>
               
               <div className="space-y-2 text-muted-foreground">
-                <p>Offensive Security Head, <a href="http://www.nnotechx.org/" className="text-primary hover:underline">NanoTechx Inc.</a></p>
+                <p>Offensive Security Head, <a href="http://www.nanotechx.org/" className="text-primary hover:underline">NanoTechx Inc.</a></p>
                 <p>Cyber Security Researcher, MMU Malaysia</p>
                 <p>Cyber Security MVP and MCT at Microsoft</p>
                 <p>Section Secretary, <a href="https://www.computer.org/" className="text-primary hover:underline">IEEE Computer Society</a></p>
@@ -86,22 +112,22 @@ const HeroSection = () => {
 
               <div className="flex flex-col sm:flex-row gap-4 items-center lg:items-start pt-4">
                 <div className="flex items-center gap-2 text-muted-foreground">
-                  <MapPin className="w-4 h-4 text-primary" />
+                  <MapPin className="w-4 h-4 shrink-0 text-primary" />
                   <span>Karachi, Pakistan</span>
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground">
-                  <Phone className="w-4 h-4 text-primary" />
+                  <Phone className="w-4 h-4 shrink-0 text-primary" />
                   <span>+92 316 311 6336</span>
                 </div>
               </div>
 
               <div className="flex flex-col gap-2 items-center lg:items-start">
                 <a href="mailto:attaullah@ieee.org" className="flex items-center gap-2 text-primary hover:underline">
-                  <Mail className="w-4 h-4" />
+                  <Mail className="w-4 h-4 shrink-0" />
                   attaullah@ieee.org
                 </a>
                 <a href="mailto:attaullahshafiq10@gmail.com" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
-                  <Mail className="w-4 h-4" />
+                  <Mail className="w-4 h-4 shrink-0" />
                   attaullahshafiq10@gmail.com
                 </a>
               </div>
@@ -115,7 +141,7 @@ const HeroSection = () => {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full border border-border bg-card/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary hover:glow transition-all duration-300"
+                  className="w-10 h-10 shrink-0 rounded-full border border-border bg-card/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary hover:glow transition-all duration-300"
                   aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5" />
@@ -127,7 +153,7 @@ const HeroSection = () => {
             <div className="animate-fade-in animation-delay-500">
               <Button variant="hero" size="lg" asChild>
                 <a href="https://attaullah.com.pk/cv/" target="_blank" rel="noopener noreferrer">
-                  <Download className="w-5 h-5" />
+                  <Download className="w-5 h-5 shrink-0" />
                   Download Resume
                 </a>
               </Button>

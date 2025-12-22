@@ -39,7 +39,7 @@ const CollaborationCTA = () => {
         <div className={`transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
           <Button variant="hero" size="lg" asChild>
             <a href="https://calendly.com/attaullahshafiq10/15min" target="_blank" rel="noopener noreferrer">
-              <Calendar className="w-5 h-5" />
+              <Calendar className="w-5 h-5 shrink-0" />
               Schedule Appointment
             </a>
           </Button>
